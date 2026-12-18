@@ -1,0 +1,19 @@
+Document: Authentication Service Architecture
+Version: 1.0
+
+Service: authentication-service
+
+Architecture Guidelines:
+
+1. Authentication must not use hardcoded credentials.
+2. Passwords must be securely hashed using an approved
+   password hashing algorithm.
+3. Authentication requests must validate input.
+4. Use Spring Security for authentication integration.
+5. Do not log passwords, tokens, or sensitive credentials.
+
+Review Guidelines:
+
+- Identify authentication vulnerabilities.
+- Identify missing input validation.
+- Recommend secure alternatives.
