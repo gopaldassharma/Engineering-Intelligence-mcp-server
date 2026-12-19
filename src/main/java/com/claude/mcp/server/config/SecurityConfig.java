@@ -13,6 +13,9 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.security.authentication.AuthenticationEventPublisher;
+import org.springframework.security.authentication.DefaultAuthenticationEventPublisher;
 
 @Configuration
 @EnableMethodSecurity
@@ -60,5 +63,12 @@ public class SecurityConfig {
                 .build();
 
         return new InMemoryUserDetailsManager(developer, admin);
+    }
+
+    @Bean
+    public AuthenticationEventPublisher authenticationEventPublisher(
+            ApplicationEventPublisher publisher) {
+
+        return new DefaultAuthenticationEventPublisher(publisher);
     }
 }
